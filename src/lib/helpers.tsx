@@ -1,11 +1,12 @@
+import React from 'react'
 import { Node, Edge, ScoreResult } from '@/types/game'
 
 // Get svg position based on coordinate
 export const corToPos = (cor: number): number => 50 + cor * 100
 
 // Create svg lines based on edges
-export const getEdges = (nodelist: Node[], edgelist: Edge[]) => {
-  const edges: JSX.Element[] = []
+export const getEdges = (nodelist: Node[], edgelist: Edge[]): React.ReactElement[] => {
+  const edges: React.ReactElement[] = []
   edgelist.forEach((ed) => {
     const firstnode = nodelist.find((n) => n.id === ed[0])
     const secondnode = nodelist.find((n) => n.id === ed[1])
@@ -19,7 +20,7 @@ export const getEdges = (nodelist: Node[], edgelist: Edge[]) => {
 
     const newline = (
       <line
-        key={ed}
+        key={`${ed[0]}-${ed[1]}`}
         x1={x1}
         y1={y1}
         x2={x2}

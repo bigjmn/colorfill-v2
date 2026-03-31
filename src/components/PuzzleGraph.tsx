@@ -1,5 +1,6 @@
 'use client'
 
+import React from 'react'
 import { motion } from 'framer-motion'
 import { Node, Edge } from '@/types/game'
 import { corToPos } from '@/lib/helpers'
@@ -10,7 +11,7 @@ interface PuzzleGraphProps {
   initialEdges: Edge[]
   spinnerColor: string
   setSpinCount: React.Dispatch<React.SetStateAction<number>>
-  allEdges: JSX.Element[]
+  allEdges: React.ReactElement[]
   gameOver: boolean
 }
 
