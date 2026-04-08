@@ -14,6 +14,7 @@ interface GameProps {
   optimum: number
   par: number
   colorlist: string[]
+  title?: string
 }
 
 export default function Game({
@@ -22,6 +23,7 @@ export default function Game({
   optimum,
   par,
   colorlist,
+  title,
 }: GameProps) {
   const [spinCount, setSpinCount] = useState(0)
   const [graphNodes, setGraphNodes] = useState(initialNodes)
@@ -58,7 +60,7 @@ export default function Game({
       className="relative flex flex-col items-center"
       style={{ backgroundColor: 'var(--bg-primary)', minHeight: '100vh' }}
     >
-      <h1>Puzzle 1</h1>
+      <h1>{title ?? 'Puzzle 1'}</h1>
       <h3>
         <i>par {par}</i>
       </h3>
