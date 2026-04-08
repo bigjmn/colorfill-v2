@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useDarkMode } from '@/hooks/useDarkMode'
 
 export default function Navbar() {
@@ -8,6 +9,7 @@ export default function Navbar() {
   return (
     <nav>
       <h1>ColorFill</h1>
+      <Link href="/playground">Playground</Link>
       {mounted && (
         <button
           onClick={toggleTheme}
