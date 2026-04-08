@@ -25,6 +25,12 @@ export default function SpinnerConfig({ colors, onChange }: SpinnerConfigProps) 
     onChange([...colors, DEFAULT_NEW_COLOR])
   }
 
+  const duplicateColor = (index: number) => {
+    const next = [...colors]
+    next.splice(index + 1, 0, colors[index])
+    onChange(next)
+  }
+
   return (
     <div className="flex flex-col gap-3">
       <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -62,6 +68,14 @@ export default function SpinnerConfig({ colors, onChange }: SpinnerConfigProps) 
             <span style={{ fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--text-primary)', flex: 1 }}>
               {color}
             </span>
+            <button
+              className="btn-secondary"
+              onClick={() => duplicateColor(i)}
+              style={{ padding: '0.2rem 0.5rem', margin: 0, fontSize: '0.8rem' }}
+              title="Duplicate"
+            >
+              ⧉
+            </button>
             <button
               className="btn-secondary"
               onClick={() => removeColor(i)}

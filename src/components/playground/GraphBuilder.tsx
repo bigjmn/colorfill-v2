@@ -8,9 +8,9 @@ interface GraphBuilderProps {
   nodes: Node[]
   edges: Edge[]
   onChange: (nodes: Node[], edges: Edge[]) => void
+  gridSize: number
 }
 
-const GRID_SIZE = 3
 const NODE_IDS = 'abcdefghijklmnopqrstuvwxyz'.split('')
 
 function nextId(nodes: Node[]): string {
@@ -22,7 +22,7 @@ function makeEdgeKey(a: string, b: string): Edge {
   return [a, b].sort().join('') as Edge
 }
 
-export default function GraphBuilder({ nodes, edges, onChange }: GraphBuilderProps) {
+export default function GraphBuilder({ nodes, edges, onChange, gridSize }: GraphBuilderProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [jsonText, setJsonText] = useState('')
   const [jsonError, setJsonError] = useState(false)
@@ -93,14 +93,14 @@ export default function GraphBuilder({ nodes, edges, onChange }: GraphBuilderPro
     }
   }
 
-  const slots = Array.from({ length: GRID_SIZE }, (_, y) =>
-    Array.from({ length: GRID_SIZE }, (_, x) => ({ x, y }))
+  const slots = Array.from({ length: gridSize }, (_, y) =>
+    Array.from({ length: gridSize }, (_, x) => ({ x, y }))
   ).flat()
 
   return (
     <div className="flex flex-col items-center gap-3">
       <svg
-        viewBox="0 0 300 300"
+        viewBox={`0 0 ${gridSize * 100} ${gridSize * 100}`}
         style={{ width: '100%', maxWidth: 320, border: '1px solid var(--border-color)', borderRadius: 6, background: 'var(--bg-secondary)' }}
         onContextMenu={(e) => e.preventDefault()}
       >
@@ -110,8 +110,8 @@ export default function GraphBuilder({ nodes, edges, onChange }: GraphBuilderPro
             key={`dot-${x}-${y}`}
             cx={corToPos(x)}
             cy={corToPos(y)}
-            r={4}
-            fill="var(--border-color)"
+            r={6}
+            fill="#94a3b8"
             style={{ cursor: 'pointer' }}
             onClick={() => handleSlotClick(x, y)}
           />

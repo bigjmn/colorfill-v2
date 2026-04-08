@@ -51,10 +51,15 @@ export default function PuzzleGraph({
     setSpinCount((x) => x + 1)
   }
 
+  const maxCor = graphNodes.length
+    ? Math.max(...graphNodes.flatMap((n) => [n.corX, n.corY]))
+    : 2
+  const viewBoxSize = (maxCor + 1) * 100
+
   return (
     <svg
       style={{ width: '80%', height: '80%', maxWidth: 500 }}
-      viewBox="0 0 300 300"
+      viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
     >
       {allEdges}
       {graphNodes.map((gn) => (
